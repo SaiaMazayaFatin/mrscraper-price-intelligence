@@ -50,7 +50,7 @@ class HybridEntityModel:
             raise ValueError("Global fallback model is required for hybrid prediction.")
 
         print("[Entity Model] Starting hybrid prediction...")
-        hybrid_preds_asli = self.global_fallback_model.predict(X)
+        hybrid_preds_actual_scale = self.global_fallback_model.predict(X)
         X_drop_shop = X.drop(columns=['shopId'])
         count_local = 0
 
@@ -59,11 +59,11 @@ class HybridEntityModel:
             if shop_mask.sum() > 0:
                 X_shop_val = X_drop_shop[shop_mask]
                 local_preds_log = model.predict(X_shop_val)
-                hybrid_preds_asli[shop_mask] = np.expm1(local_preds_log)
+                hybrid_preds_actual_scale[shop_mask] = np.expm1(local_preds_log)
                 count_local += len(local_preds_log)
 
         print(f"[Entity Model] {count_local} rows used a shop-specific model.")
-        return hybrid_preds_asli
+        return hybrid_preds_actual_scale
 
     def save_model(self, path):
         """Save the complete hybrid model object to disk."""

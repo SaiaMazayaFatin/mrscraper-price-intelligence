@@ -32,7 +32,7 @@ The entire end-to-end pipeline (Data Loading -> Feature Engineering -> Training 
 
 1. **Clone the repository and navigate to the root directory:**
 ```bash
-git clone <your-repo-link>
+git clone https://github.com/SaiaMazayaFatin/mrscraper-price-intelligence
 cd mrscraper-price-intelligence
 
 ```
