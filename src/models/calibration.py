@@ -1,15 +1,20 @@
-# src/models/calibration.py
-# Impor NumPy untuk operasi rata-rata dan pembatasan nilai.
+"""Post-prediction calibration helpers."""
+
 import numpy as np
 
 
-# Kalibrasi prediksi target berdasarkan bias dari anchor.
 def calibrate_predictions(anchor_true, anchor_pred, target_pred):
-    # Hitung bias rata-rata antara nilai asli dan prediksi anchor.
+    """Adjust target predictions using average bias from anchor data.
+
+    Args:
+        anchor_true: True values for anchor samples.
+        anchor_pred: Predicted values for anchor samples.
+        target_pred: Predictions to calibrate.
+
+    Returns:
+        Tuple of calibrated predictions and estimated global bias.
+    """
     global_bias = np.mean(anchor_true - anchor_pred)
-    # Tambahkan bias global ke seluruh prediksi target.
     calibrated_preds = target_pred + global_bias
-    # Cegah hasil prediksi bernilai negatif.
     calibrated_preds = np.where(calibrated_preds < 0, 0, calibrated_preds)
-    # Kembalikan prediksi yang sudah dikalibrasi dan nilai biasnya.
     return calibrated_preds, global_bias
