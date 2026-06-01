@@ -12,7 +12,7 @@ class DataPreprocessor:
     def __init__(self):
         """Initialize imputers, encoder, and scaler."""
         self.num_imputer = SimpleImputer(strategy='median')
-        self.cat_imputer = SimpleImputer(strategy='most_frequent')
+        self.cat_imputer = SimpleImputer(strategy='constant', fill_value='Unknown')
         self.encoder = OrdinalEncoder(handle_unknown='use_encoded_value', unknown_value=-1)
         self.scaler = StandardScaler()
 
